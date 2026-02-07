@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Flower Garden 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #0a0e18 0%, #050811 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .garden-title {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            text-align: center;
+            color: #ffb3d9;
+            font-size: 3.5rem;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 20px #ff4da6;
+            z-index: 100;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 1s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, #3d2b1f, #5d4037, #3d2b1f);
+            z-index: 1;
+        }
+
+        .ground::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(to right, 
+                transparent 0%, 
+                rgba(139, 69, 19, 0.5) 10%, 
+                rgba(160, 82, 45, 0.7) 20%,
+                rgba(139, 69, 19, 0.5) 30%,
+                transparent 100%);
+        }
+
+        /* Flower container */
+        .flower-garden {
+            position: absolute;
+            bottom: 200px;
+            width: 100%;
+            height: calc(100vh - 200px);
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            z-index: 2;
+        }
+
+        /* Flower styles */
+        .flower {
+            position: relative;
+            width: 300px;
+            height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: growFlower 4s ease-out forwards;
+        }
+
+        .flower-1 { animation-delay: 0.5s; }
+        .flower-2 { animation-delay: 1s; }
+        .flower-3 { animation-delay: 1.5s; }
+        .flower-4 { animation-delay: 2s; }
+        .flower-5 { animation-delay: 2.5s; }
+
+        @keyframes growFlower {
+            0% {
+                height: 0;
+            }
+            60% {
+                height: 400px;
+            }
+            100% {
+                height: 350px;
+            }
+        }
+
+        /* Stem */
+        .stem {
+            position: relative;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to top, #2d7d32, #4caf50, #2d7d32);
+            border-radius: 4px;
+            z-index: 1;
+            box-shadow: 
+                inset 0 0 10px rgba(0, 0, 0, 0.3),
+                0 0 15px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Leaves */
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 25px;
+            background: linear-gradient(to right, #4caf50, #388e3c);
+            border-radius: 0 50% 50% 0;
+            z-index: 2;
+            transform-origin: left center;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .leaf.left {
+            left: 8px;
+            transform: rotate(45deg);
+        }
+
+        .leaf.right {
+            left: -32px;
+            border-radius: 50% 0 0 50%;
+            background: linear-gradient(to left, #4caf50, #388e3c);
+            transform: rotate(-45deg);
+        }
+
+        .leaf-1 { top: 30%; }
+        .leaf-2 { top: 60%; }
+        .leaf-3 { top: 80%; }
+
+        /* Flower head */
+        .flower-head {
+            position: absolute;
+            top: 0;
+            width: 120px;
+            height: 120px;
+            transform-origin: bottom center;
+            animation: bloom 2s ease-out forwards;
+            animation-delay: calc(var(--delay) + 2.5s);
+            opacity: 0;
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.1) rotate(5deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Petals - realistic layered effect */
+        .petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .petal-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        /* Inner petals */
+        .petal-layer-1 {
+            background: conic-gradient(
+                from 0deg,
+                #ff4da6 0deg 30deg,
+                #ff80ab 30deg 60deg,
+                #ff4da6 60deg 90deg,
+                #ff80ab 90deg 120deg,
+                #ff4da6 120deg 150deg,
+                #ff80ab 150deg 180deg,
+                #ff4da6 180deg 210deg,
+                #ff80ab 210deg 240deg,
+                #ff4da6 240deg 270deg,
+                #ff80ab 270deg 300deg,
+                #ff4da6 300deg 330deg,
+                #ff80ab 330deg 360deg
+            );
+            filter: brightness(1.1);
+            transform: scale(0.9);
+            box-shadow: 
+                inset 0 0 30px rgba(255, 255, 255, 0.3),
+                0 0 40px rgba(255, 77, 166, 0.5);
+        }
+
+        /* Middle petals */
+        .petal-layer-2 {
+            background: conic-gradient(
+                from 15deg,
+                #ff4081 0deg 30deg,
+                #f50057 30deg 60deg,
+                #ff4081 60deg 90deg,
+                #f50057 90deg 120deg,
+                #ff4081 120deg 150deg,
+                #f50057 150deg 180deg,
+                #ff4081 180deg 210deg,
+                #f50057 210deg 240deg,
+                #ff4081 240deg 270deg,
+                #f50057 270deg 300deg,
+                #ff4081 300deg 330deg,
+                #f50057 330deg 360deg
+            );
+            transform: scale(1.05);
+            box-shadow: 
+                inset 0 0 20px rgba(255, 255, 255, 0.2),
+                0 0 50px rgba(255, 64, 129, 0.6);
+        }
+
+        /* Outer petals */
+        .petal-layer-3 {
+            background: conic-gradient(
+                from 30deg,
+                #ec407a 0deg 36deg,
+                #d81b60 36deg 72deg,
+                #ec407a 72deg 108deg,
+                #d81b60 108deg 144deg,
+                #ec407a 144deg 180deg,
+                #d81b60 180deg 216deg,
+                #ec407a 216deg 252deg,
+                #d81b60 252deg 288deg,
+                #ec407a 288deg 324deg,
+                #d81b60 324deg 360deg
+            );
+            transform: scale(1.15);
+            box-shadow: 
+                inset 0 0 15px rgba(255, 255, 255, 0.1),
+                0 0 60px rgba(216, 27, 96, 0.7);
+        }
+
+        /* Flower center */
+        .flower-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ffeb3b, #ff9800);
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 
+                inset 0 0 20px rgba(255, 152, 0, 0.8),
+                0 0 30px rgba(255, 152, 0, 0.6);
+        }
+
+        .center-dots {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+        }
+
+        .center-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #5d4037;
+            border-radius: 50%;
+        }
+
+        /* Individual flower colors */
+        .flower:nth-child(2) .petal-layer-1 {
+            background: conic-gradient(
+                from 0deg,
+                #ffeb3b 0deg 36deg,
+                #ffd600 36deg 72deg,
+                #ffeb3b 72deg 108deg,
+                #ffd600 108deg 144deg,
+                #ffeb3b 144deg 180deg,
+                #ffd600 180deg 216deg,
+                #ffeb3b 216deg 252deg,
+                #ffd600 252deg 288deg,
+                #ffeb3b 288deg 324deg,
+                #ffd600 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(2) .petal-layer-2 {
+            background: conic-gradient(
+                from 15deg,
+                #ffca28 0deg 36deg,
+                #ffb300 36deg 72deg,
+                #ffca28 72deg 108deg,
+                #ffb300 108deg 144deg,
+                #ffca28 144deg 180deg,
+                #ffb300 180deg 216deg,
+                #ffca28 216deg 252deg,
+                #ffb300 252deg 288deg,
+                #ffca28 288deg 324deg,
+                #ffb300 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(2) .petal-layer-3 {
+            background: conic-gradient(
+                from 30deg,
+                #ffa000 0deg 36deg,
+                #ff8f00 36deg 72deg,
+                #ffa000 72deg 108deg,
+                #ff8f00 108deg 144deg,
+                #ffa000 144deg 180deg,
+                #ff8f00 180deg 216deg,
+                #ffa000 216deg 252deg,
+                #ff8f00 252deg 288deg,
+                #ffa000 288deg 324deg,
+                #ff8f00 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(2) .flower-center {
+            background: radial-gradient(circle at 30% 30%, #8d6e63, #5d4037);
+        }
+
+        /* Third flower - purple */
+        .flower:nth-child(3) .petal-layer-1 {
+            background: conic-gradient(
+                from 0deg,
+                #ce93d8 0deg 36deg,
+                #ba68c8 36deg 72deg,
+                #ce93d8 72deg 108deg,
+                #ba68c8 108deg 144deg,
+                #ce93d8 144deg 180deg,
+                #ba68c8 180deg 216deg,
+                #ce93d8 216deg 252deg,
+                #ba68c8 252deg 288deg,
+                #ce93d8 288deg 324deg,
+                #ba68c8 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(3) .petal-layer-2 {
+            background: conic-gradient(
+                from 15deg,
+                #ab47bc 0deg 36deg,
+                #9c27b0 36deg 72deg,
+                #ab47bc 72deg 108deg,
+                #9c27b0 108deg 144deg,
+                #ab47bc 144deg 180deg,
+                #9c27b0 180deg 216deg,
+                #ab47bc 216deg 252deg,
+                #9c27b0 252deg 288deg,
+                #ab47bc 288deg 324deg,
+                #9c27b0 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(3) .petal-layer-3 {
+            background: conic-gradient(
+                from 30deg,
+                #8e24aa 0deg 36deg,
+                #7b1fa2 36deg 72deg,
+                #8e24aa 72deg 108deg,
+                #7b1fa2 108deg 144deg,
+                #8e24aa 144deg 180deg,
+                #7b1fa2 180deg 216deg,
+                #8e24aa 216deg 252deg,
+                #7b1fa2 252deg 288deg,
+                #8e24aa 288deg 324deg,
+                #7b1fa2 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(3) .flower-center {
+            background: radial-gradient(circle at 30% 30%, #ffeb3b, #ff9800);
+        }
+
+        /* Fourth flower - blue */
+        .flower:nth-child(4) .petal-layer-1 {
+            background: conic-gradient(
+                from 0deg,
+                #90caf9 0deg 36deg,
+                #64b5f6 36deg 72deg,
+                #90caf9 72deg 108deg,
+                #64b5f6 108deg 144deg,
+                #90caf9 144deg 180deg,
+                #64b5f6 180deg 216deg,
+                #90caf9 216deg 252deg,
+                #64b5f6 252deg 288deg,
+                #90caf9 288deg 324deg,
+                #64b5f6 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(4) .petal-layer-3 {
+            background: conic-gradient(
+                from 30deg,
+                #1976d2 0deg 36deg,
+                #1565c0 36deg 72deg,
+                #1976d2 72deg 108deg,
+                #1565c0 108deg 144deg,
+                #1976d2 144deg 180deg,
+                #1565c0 180deg 216deg,
+                #1976d2 216deg 252deg,
+                #1565c0 252deg 288deg,
+                #1976d2 288deg 324deg,
+                #1565c0 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(4) .flower-center {
+            background: radial-gradient(circle at 30% 30%, #fff9c4, #fff59d);
+        }
+
+        /* Fifth flower - white */
+        .flower:nth-child(5) .petal-layer-1 {
+            background: conic-gradient(
+                from 0deg,
+                #f5f5f5 0deg 36deg,
+                #eeeeee 36deg 72deg,
+                #f5f5f5 72deg 108deg,
+                #eeeeee 108deg 144deg,
+                #f5f5f5 144deg 180deg,
+                #eeeeee 180deg 216deg,
+                #f5f5f5 216deg 252deg,
+                #eeeeee 252deg 288deg,
+                #f5f5f5 288deg 324deg,
+                #eeeeee 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(5) .petal-layer-2 {
+            background: conic-gradient(
+                from 15deg,
+                #e0e0e0 0deg 36deg,
+                #bdbdbd 36deg 72deg,
+                #e0e0e0 72deg 108deg,
+                #bdbdbd 108deg 144deg,
+                #e0e0e0 144deg 180deg,
+                #bdbdbd 180deg 216deg,
+                #e0e0e0 216deg 252deg,
+                #bdbdbd 252deg 288deg,
+                #e0e0e0 288deg 324deg,
+                #bdbdbd 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(5) .petal-layer-3 {
+            background: conic-gradient(
+                from 30deg,
+                #9e9e9e 0deg 36deg,
+                #757575 36deg 72deg,
+                #9e9e9e 72deg 108deg,
+                #757575 108deg 144deg,
+                #9e9e9e 144deg 180deg,
+                #757575 180deg 216deg,
+                #9e9e9e 216deg 252deg,
+                #757575 252deg 288deg,
+                #9e9e9e 288deg 324deg,
+                #757575 324deg 360deg
+            );
+        }
+
+        .flower:nth-child(5) .flower-center {
+            background: radial-gradient(circle at 30% 30%, #ffcc80, #ffb74d);
+        }
+
+        /* Petals floating effect */
+        .floating-petal {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0;
+            animation: floatDown 15s infinite linear;
+            filter: blur(1px);
+        }
+
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Message */
+        .love-message {
+            position: absolute;
+            bottom: 250px;
+            width: 100%;
+            text-align: center;
+            color: #ffb3d9;
+            font-size: 2rem;
+            font-family: 'Dancing Script', cursive;
+            padding: 0 20px;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards;
+            animation-delay: 6s;
+            z-index: 100;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Back button */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffb3d9;
+            border: 1px solid rgba(255, 179, 217, 0.3);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 179, 217, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .flower {
+                width: 250px;
+            }
+            
+            .flower-head {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .flower-garden {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 100px;
+            }
+            
+            .flower {
+                width: 200px;
+                height: 0;
+            }
+            
+            @keyframes growFlower {
+                0% { height: 0; }
+                60% { height: 300px; }
+                100% { height: 250px; }
+            }
+            
+            .garden-title {
+                font-size: 2.8rem;
+            }
+            
+            .love-message {
+                font-size: 1.8rem;
+                bottom: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .flower-garden {
+                gap: 60px;
+            }
+            
+            .flower {
+                width: 150px;
+            }
+            
+            .flower-head {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .garden-title {
+                font-size: 2.2rem;
+                top: 20px;
+            }
+            
+            .love-message {
+                font-size: 1.5rem;
+                bottom: 350px;
+            }
+            
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="garden-title">Our Flower Garden of Love</h1>
+        
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            <i class="fas fa-arrow-left"></i> Back to Poem
+        </button>
+        
+        <div class="flower-garden">
+            <!-- Flower 1 -->
+            <div class="flower flower-1">
+                <div class="stem">
+                    <div class="leaf left leaf-1"></div>
+                    <div class="leaf right leaf-2"></div>
+                    <div class="leaf left leaf-3"></div>
+                </div>
+                <div class="flower-head" style="--delay: 0.5s">
+                    <div class="petals">
+                        <div class="petal-layer petal-layer-3"></div>
+                        <div class="petal-layer petal-layer-2"></div>
+                        <div class="petal-layer petal-layer-1"></div>
+                    </div>
+                    <div class="flower-center">
+                        <div class="center-dots" id="centerDots1"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flower 2 -->
+            <div class="flower flower-2">
+                <div class="stem">
+                    <div class="leaf right leaf-1"></div>
+                    <div class="leaf left leaf-2"></div>
+                    <div class="leaf right leaf-3"></div>
+                </div>
+                <div class="flower-head" style="--delay: 1s">
+                    <div class="petals">
+                        <div class="petal-layer petal-layer-3"></div>
+                        <div class="petal-layer petal-layer-2"></div>
+                        <div class="petal-layer petal-layer-1"></div>
+                    </div>
+                    <div class="flower-center">
+                        <div class="center-dots" id="centerDots2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flower 3 -->
+            <div class="flower flower-3">
+                <div class="stem">
+                    <div class="leaf left leaf-1"></div>
+                    <div class="leaf right leaf-2"></div>
+                    <div class="leaf left leaf-3"></div>
+                </div>
+                <div class="flower-head" style="--delay: 1.5s">
+                    <div class="petals">
+                        <div class="petal-layer petal-layer-3"></div>
+                        <div class="petal-layer petal-layer-2"></div>
+                        <div class="petal-layer petal-layer-1"></div>
+                    </div>
+                    <div class="flower-center">
+                        <div class="center-dots" id="centerDots3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flower 4 -->
+            <div class="flower flower-4">
+                <div class="stem">
+                    <div class="leaf right leaf-1"></div>
+                    <div class="leaf left leaf-2"></div>
+                    <div class="leaf right leaf-3"></div>
+                </div>
+                <div class="flower-head" style="--delay: 2s">
+                    <div class="petals">
+                        <div class="petal-layer petal-layer-3"></div>
+                        <div class="petal-layer petal-layer-2"></div>
+                        <div class="petal-layer petal-layer-1"></div>
+                    </div>
+                    <div class="flower-center">
+                        <div class="center-dots" id="centerDots4"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flower 5 -->
+            <div class="flower flower-5">
+                <div class="stem">
+                    <div class="leaf left leaf-1"></div>
+                    <div class="leaf right leaf-2"></div>
+                    <div class="leaf left leaf-3"></div>
+                </div>
+                <div class="flower-head" style="--delay: 2.5s">
+                    <div class="petals">
+                        <div class="petal-layer petal-layer-3"></div>
+                        <div class="petal-layer petal-layer-2"></div>
+                        <div class="petal-layer petal-layer-1"></div>
+                    </div>
+                    <div class="flower-center">
+                        <div class="center-dots" id="centerDots5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="love-message">
+            Each flower represents a beautiful moment with you.<br>
+            Thank you for saying yes, my love!
+        </div>
+        
+        <div class="ground"></div>
+    </div>
+
+    <script>
+        // Create center dots for flower centers
+        function createCenterDots(containerId, count) {
+            const container = document.getElementById(containerId);
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('center-dot');
+                
+                // Position dots in a circular pattern
+                const angle = (i / count) * Math.PI * 2;
+                const radius = 15;
+                const x = radius * Math.cos(angle);
+                const y = radius * Math.sin(angle);
+                
+                dot.style.left = `calc(50% + ${x}px)`;
+                dot.style.top = `calc(50% + ${y}px)`;
+                
+                container.appendChild(dot);
+            }
+        }
+        
+        // Create dots for each flower center
+        createCenterDots('centerDots1', 30);
+        createCenterDots('centerDots2', 25);
+        createCenterDots('centerDots3', 35);
+        createCenterDots('centerDots4', 28);
+        createCenterDots('centerDots5', 32);
+        
+        // Create floating petals
+        function createFloatingPetals() {
+            const petalColors = [
+                '#ff4da6', '#ff4081', '#f50057',
+                '#ffeb3b', '#ffd600', '#ffca28',
+                '#ce93d8', '#ab47bc', '#9c27b0',
+                '#90caf9', '#64b5f6', '#1976d2',
+                '#f5f5f5', '#e0e0e0', '#bdbdbd'
+            ];
+            
+            for (let i = 0; i < 50; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('floating-petal');
+                
+                // Random color
+                const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+                petal.style.backgroundColor = color;
+                
+                // Random position and animation
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.width = (Math.random() * 10 + 8) + 'px';
+                petal.style.height = (Math.random() * 15 + 10) + 'px';
+                petal.style.animationDelay = Math.random() * 15 + 's';
+                petal.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                
+                // Random rotation
+                petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(petal);
+            }
+        }
+        
+        // Start creating petals after flowers bloom
+        setTimeout(() => {
+            createFloatingPetals();
+            
+            // Add subtle sway animation to flowers
+            const flowerHeads = document.querySelectorAll('.flower-head');
+            flowerHeads.forEach((head, index) => {
+                head.style.animation = `bloom 2s ease-out forwards, sway 8s ease-in-out infinite alternate`;
+                head.style.animationDelay = `calc(${index * 0.5 + 2.5}s), ${index * 0.5 + 5}s`;
+            });
+            
+            // Add sway keyframes
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes sway {
+                    0% { transform: rotate(-3deg); }
+                    100% { transform: rotate(3deg); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Play gentle garden sounds
+            const gardenSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-birds-chirping-1460.mp3');
+            gardenSound.volume = 0.3;
+            gardenSound.loop = true;
+            
+            // Play after user interaction
+            document.addEventListener('click', function playGardenSound() {
+                gardenSound.play().catch(e => console.log("Audio play prevented:", e));
+                document.removeEventListener('click', playGardenSound);
+            });
+            
+        }, 6000); // After all flowers have bloomed
+    </script>
+</body>
+</html>
