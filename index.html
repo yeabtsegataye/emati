@@ -1,517 +1,569 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>For My Valentine ❤️</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Cedarville+Cursive&display=swap" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Cedarville+Cursive&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        body {
-            background: linear-gradient(135deg, #1a0b0f 0%, #0f0718 50%, #0b0f1a 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            font-family: 'Poppins', sans-serif;
-            color: #fff;
-            position: relative;
-        }
+      body {
+        background: linear-gradient(
+          135deg,
+          #1a0b0f 0%,
+          #0f0718 50%,
+          #0b0f1a 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        position: relative;
+      }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            position: relative;
-            z-index: 2;
-        }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 2;
+      }
 
-        .star {
-            position: absolute;
-            background-color: white;
-            border-radius: 50%;
-            animation: twinkle 3s infinite;
-        }
+      .star {
+        position: absolute;
+        background-color: white;
+        border-radius: 50%;
+        animation: twinkle 3s infinite;
+      }
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; }
-            50% { opacity: 1; }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
         }
-
-        header {
-            text-align: center;
-            padding: 40px 0 20px;
-            position: relative;
+        50% {
+          opacity: 1;
         }
+      }
 
+      header {
+        text-align: center;
+        padding: 40px 0 20px;
+        position: relative;
+      }
+
+      .title {
+        font-family: "Dancing Script", cursive;
+        font-size: 4.5rem;
+        color: #ff4da6;
+        text-shadow: 0 0 30px #ff4da6;
+        margin-bottom: 10px;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 20px #ff4da6;
+        }
+        to {
+          text-shadow:
+            0 0 30px #ff4da6,
+            0 0 40px #ff4da6;
+        }
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        color: #ffb3d9;
+        font-weight: 300;
+        margin-bottom: 30px;
+      }
+
+      .poem-container {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 50px;
+        margin: 40px auto;
+        max-width: 900px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .poem-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 77, 166, 0.1),
+          transparent
+        );
+        z-index: 1;
+      }
+
+      .poem-title {
+        /* font-family: "Cedarville Cursive", cursive; */
+        font-size: 3.2rem;
+        color: #ffb3d9;
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .poem {
+        font-size: 1.5rem;
+        line-height: 1.8;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        /* font-family: "Cedarville Cursive", cursive; */
+      }
+
+      .poem p {
+        margin-bottom: 25px;
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards;
+      }
+
+      .poem p:nth-child(1) {
+        animation-delay: 0.5s;
+      }
+      .poem p:nth-child(2) {
+        animation-delay: 1.5s;
+      }
+      .poem p:nth-child(3) {
+        animation-delay: 2.5s;
+      }
+      .poem p:nth-child(4) {
+        animation-delay: 3.5s;
+      }
+      .poem p:nth-child(5) {
+        animation-delay: 4.5s;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .heart {
+        color: #ff4da6;
+        animation: heartbeat 1.5s infinite;
+        display: inline-block;
+        margin: 0 5px;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+
+      .question-container {
+        text-align: center;
+        padding: 40px;
+        margin-top: 50px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .question {
+        font-family: "Dancing Script", cursive;
+        font-size: 4rem;
+        color: #ffb3d9;
+        margin-bottom: 50px;
+        text-shadow: 0 0 20px rgba(255, 77, 166, 0.5);
+        opacity: 0;
+        animation: fadeIn 2s ease forwards;
+        animation-delay: 6s;
+      }
+
+      .buttons-container {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        flex-wrap: wrap;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards;
+        animation-delay: 6.5s;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .btn {
+        padding: 20px 60px;
+        font-size: 2rem;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        z-index: 5;
+      }
+
+      .btn-yes {
+        background: linear-gradient(135deg, #4caf50, #2e7d32);
+        color: white;
+      }
+
+      .btn-yes:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+        background: linear-gradient(135deg, #66bb6a, #388e3c);
+      }
+
+      .btn-yes:active {
+        transform: scale(0.98);
+      }
+
+      .btn-no {
+        background: linear-gradient(135deg, #f44336, #c62828);
+        color: white;
+        position: relative;
+        transition: all 0.1s ease;
+      }
+
+      .btn-no:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 30px rgba(244, 67, 54, 0.4);
+      }
+
+      .floating-hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .floating-heart {
+        position: absolute;
+        color: #ff4da6;
+        font-size: 1.5rem;
+        opacity: 0.7;
+        animation: floatUp 15s infinite linear;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .music-control {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 100;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .music-control:hover {
+        transform: scale(1.1);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .music-control i {
+        font-size: 1.5rem;
+        color: #ffb3d9;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        color: #ffb3d9;
+        font-size: 1.1rem;
+        position: relative;
+        z-index: 2;
+        margin-top: 40px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
         .title {
-            font-family: 'Dancing Script', cursive;
-            font-size: 4.5rem;
-            color: #ff4da6;
-            text-shadow: 0 0 30px #ff4da6;
-            margin-bottom: 10px;
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 20px #ff4da6; }
-            to { text-shadow: 0 0 30px #ff4da6, 0 0 40px #ff4da6; }
-        }
-
-        .subtitle {
-            font-size: 1.3rem;
-            color: #ffb3d9;
-            font-weight: 300;
-            margin-bottom: 30px;
+          font-size: 3rem;
         }
 
         .poem-container {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 50px;
-            margin: 40px auto;
-            max-width: 900px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .poem-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(255, 77, 166, 0.1), transparent);
-            z-index: 1;
+          padding: 30px;
         }
 
         .poem-title {
-            font-family: 'Cedarville Cursive', cursive;
-            font-size: 3.2rem;
-            color: #ffb3d9;
-            text-align: center;
-            margin-bottom: 40px;
-            position: relative;
-            z-index: 2;
+          font-size: 2.5rem;
         }
 
         .poem {
-            font-size: 1.5rem;
-            line-height: 1.8;
-            color: #fff;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-            font-family: 'Cedarville Cursive', cursive;
-        }
-
-        .poem p {
-            margin-bottom: 25px;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards;
-        }
-
-        .poem p:nth-child(1) { animation-delay: 0.5s; }
-        .poem p:nth-child(2) { animation-delay: 1.5s; }
-        .poem p:nth-child(3) { animation-delay: 2.5s; }
-        .poem p:nth-child(4) { animation-delay: 3.5s; }
-        .poem p:nth-child(5) { animation-delay: 4.5s; }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .heart {
-            color: #ff4da6;
-            animation: heartbeat 1.5s infinite;
-            display: inline-block;
-            margin: 0 5px;
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        .question-container {
-            text-align: center;
-            padding: 40px;
-            margin-top: 50px;
-            position: relative;
-            z-index: 2;
+          font-size: 1.3rem;
         }
 
         .question {
-            font-family: 'Dancing Script', cursive;
-            font-size: 4rem;
-            color: #ffb3d9;
-            margin-bottom: 50px;
-            text-shadow: 0 0 20px rgba(255, 77, 166, 0.5);
-            opacity: 0;
-            animation: fadeIn 2s ease forwards;
-            animation-delay: 6s;
-        }
-
-        .buttons-container {
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: fadeIn 1s ease forwards;
-            animation-delay: 6.5s;
-        }
-
-        @keyframes fadeIn {
-            to { opacity: 1; }
+          font-size: 2.8rem;
         }
 
         .btn {
-            padding: 20px 60px;
-            font-size: 2rem;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            z-index: 5;
+          padding: 15px 40px;
+          font-size: 1.6rem;
         }
 
-        .btn-yes {
-            background: linear-gradient(135deg, #4CAF50, #2E7D32);
-            color: white;
+        .buttons-container {
+          gap: 30px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .title {
+          font-size: 2.5rem;
         }
 
-        .btn-yes:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
-            background: linear-gradient(135deg, #66BB6A, #388E3C);
+        .poem {
+          font-size: 1.1rem;
         }
 
-        .btn-yes:active {
-            transform: scale(0.98);
+        .question {
+          font-size: 2.2rem;
         }
 
-        .btn-no {
-            background: linear-gradient(135deg, #f44336, #c62828);
-            color: white;
-            position: relative;
-            transition: all 0.1s ease;
+        .buttons-container {
+          flex-direction: column;
+          align-items: center;
         }
 
-        .btn-no:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 30px rgba(244, 67, 54, 0.4);
+        .btn {
+          width: 80%;
         }
-
-        .floating-hearts {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .floating-heart {
-            position: absolute;
-            color: #ff4da6;
-            font-size: 1.5rem;
-            opacity: 0.7;
-            animation: floatUp 15s infinite linear;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.7;
-            }
-            90% {
-                opacity: 0.7;
-            }
-            100% {
-                transform: translateY(-100px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .music-control {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 100;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .music-control:hover {
-            transform: scale(1.1);
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .music-control i {
-            font-size: 1.5rem;
-            color: #ffb3d9;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #ffb3d9;
-            font-size: 1.1rem;
-            position: relative;
-            z-index: 2;
-            margin-top: 40px;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .title {
-                font-size: 3rem;
-            }
-            
-            .poem-container {
-                padding: 30px;
-            }
-            
-            .poem-title {
-                font-size: 2.5rem;
-            }
-            
-            .poem {
-                font-size: 1.3rem;
-            }
-            
-            .question {
-                font-size: 2.8rem;
-            }
-            
-            .btn {
-                padding: 15px 40px;
-                font-size: 1.6rem;
-            }
-            
-            .buttons-container {
-                gap: 30px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .title {
-                font-size: 2.5rem;
-            }
-            
-            .poem {
-                font-size: 1.1rem;
-            }
-            
-            .question {
-                font-size: 2.2rem;
-            }
-            
-            .buttons-container {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .btn {
-                width: 80%;
-            }
-        }
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <!-- Background stars -->
     <div id="starsContainer"></div>
-    
+
     <!-- Floating hearts -->
     <div class="floating-hearts" id="floatingHearts"></div>
-    
+
     <div class="container">
-        <header>
-            <h1 class="title">For My Beloved</h1>
-            <p class="subtitle">A heartfelt message just for you</p>
-        </header>
-        
-        <div class="poem-container">
-            <h2 class="poem-title">My Love for You</h2>
-            <div class="poem">
-                <p>In the garden of my heart, you planted the seed,</p>
-                <p>A flower of love, for which my soul does plead.</p>
-                <p>With every sunrise, my affection grows,</p>
-                <p>Like a rose that blooms, as the warm wind blows.</p>
-                
-                <p>Your smile is sunshine, your laugh is rain,</p>
-                <p>That washes away all my sorrow and pain.</p>
-                <p>In your eyes I see my future so bright,</p>
-                <p>Guiding me through even the darkest night.</p>
-                
-                <p>Like petals soft, your touch on my skin,</p>
-                <p>A feeling of peace that comes from within.</p>
-                <p>With every heartbeat, your name I confess,</p>
-                <p>My love for you, I could never express.</p>
-                
-                <p>So on this day, with hope in my heart,</p>
-                <p>I ask you this question, a brand new start:</p>
-                
-                <p style="font-size: 1.8rem; margin-top: 30px;">
-                    Will you walk with me, hand in hand,<br>
-                    Through life's beautiful, wondrous land?
-                </p>
-            </div>
+      <header>
+        <h1 class="title">For My Beloved</h1>
+        <p class="subtitle">A heartfelt message just for you</p>
+      </header>
+
+      <div class="poem-container">
+        <h2 class="poem-title">My Love for You</h2>
+        <div class="poem">
+          <p>In the garden of my heart, you planted the seed,</p>
+          <p>A flower of love, for which my soul does plead.</p>
+          <p>With every sunrise, my affection grows,</p>
+          <p>Like a rose that blooms, as the warm wind blows.</p>
+
+          <p>Your smile is sunshine, your laugh is rain,</p>
+          <p>That washes away all my sorrow and pain.</p>
+          <p>In your eyes I see my future so bright,</p>
+          <p>Guiding me through even the darkest night.</p>
+
+          <p>Like petals soft, your touch on my skin,</p>
+          <p>A feeling of peace that comes from within.</p>
+          <p>With every heartbeat, your name I confess,</p>
+          <p>My love for you, I could never express.</p>
+
+          <p>So on this day, with hope in my heart,</p>
+          <p>I ask you this question, a brand new start:</p>
+
+          <p style="font-size: 1.8rem; margin-top: 30px">
+            Will you walk with me, hand in hand,<br />
+            Through life's beautiful, wondrous land?
+          </p>
         </div>
-        
-        <div class="question-container">
-            <h2 class="question">Will you be my Valentine?</h2>
-            <div class="buttons-container">
-                <button class="btn btn-yes" id="yesBtn">
-                    <i class="fas fa-heart"></i> Yes, Forever!
-                </button>
-                <button class="btn btn-no" id="noBtn">
-                    <i class="fas fa-times"></i> No
-                </button>
-            </div>
-            <p style="margin-top: 20px; color: #ffb3d9; font-size: 1.1rem;">
-                <i class="fas fa-info-circle"></i> Hint: The "No" button might be shy!
-            </p>
+      </div>
+
+      <div class="question-container">
+        <h2 class="question">Will you be my Valentine?</h2>
+        <div class="buttons-container">
+          <button class="btn btn-yes" id="yesBtn">
+            <i class="fas fa-heart"></i> Yes, Forever!
+          </button>
+          <button class="btn btn-no" id="noBtn">
+            <i class="fas fa-times"></i> No
+          </button>
         </div>
-        
-        <footer>
-            <p>Made with <span class="heart">♥</span> for the most special person in my life</p>
-        </footer>
+        <p style="margin-top: 20px; color: #ffb3d9; font-size: 1.1rem">
+          <i class="fas fa-info-circle"></i> Hint: The "No" button might be shy!
+        </p>
+      </div>
+
+      <footer>
+        <p>
+          Made with <span class="heart">♥</span> for the most special person in
+          my life
+        </p>
+      </footer>
     </div>
-    
+
     <!-- Music control -->
     <div class="music-control" id="musicControl">
-        <i class="fas fa-music" id="musicIcon"></i>
+      <i class="fas fa-music" id="musicIcon"></i>
     </div>
-    
+
     <!-- Background music -->
     <audio id="bgMusic" loop>
-        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-687.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
+      <source
+        src="https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-687.mp3"
+        type="audio/mpeg"
+      />
+      Your browser does not support the audio element.
     </audio>
 
     <script>
-        // Create background stars
-        const starsContainer = document.getElementById('starsContainer');
-        for (let i = 0; i < 150; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            star.style.width = Math.random() * 3 + 'px';
-            star.style.height = star.style.width;
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 100 + '%';
-            star.style.animationDelay = Math.random() * 3 + 's';
-            star.style.animationDuration = Math.random() * 2 + 2 + 's';
-            starsContainer.appendChild(star);
-        }
-        
-        // Create floating hearts
-        const floatingHearts = document.getElementById('floatingHearts');
-        for (let i = 0; i < 20; i++) {
-            const heart = document.createElement('div');
-            heart.classList.add('floating-heart');
-            heart.innerHTML = '♥';
-            heart.style.left = Math.random() * 100 + '%';
-            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
-            heart.style.animationDelay = Math.random() * 15 + 's';
-            heart.style.animationDuration = Math.random() * 10 + 15 + 's';
-            floatingHearts.appendChild(heart);
-        }
-        
-        // Make the "No" button move away
-        const noBtn = document.getElementById('noBtn');
-        const yesBtn = document.getElementById('yesBtn');
-        
-        noBtn.addEventListener('mouseover', function() {
-            // Move button to random position
-            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
-            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
-            
-            noBtn.style.position = 'fixed';
-            noBtn.style.left = x + 'px';
-            noBtn.style.top = y + 'px';
-            noBtn.style.zIndex = '100';
-            
-            // Shake animation
-            noBtn.style.animation = 'none';
-            setTimeout(() => {
-                noBtn.style.animation = 'shake 0.5s';
-            }, 10);
-        });
-        
-        // Add shake animation
-        const shakeStyle = document.createElement('style');
-        shakeStyle.textContent = `
+      // Create background stars
+      const starsContainer = document.getElementById("starsContainer");
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.width = Math.random() * 3 + "px";
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        star.style.animationDuration = Math.random() * 2 + 2 + "s";
+        starsContainer.appendChild(star);
+      }
+
+      // Create floating hearts
+      const floatingHearts = document.getElementById("floatingHearts");
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "♥";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = Math.random() * 1.5 + 1 + "rem";
+        heart.style.animationDelay = Math.random() * 15 + "s";
+        heart.style.animationDuration = Math.random() * 10 + 15 + "s";
+        floatingHearts.appendChild(heart);
+      }
+
+      // Make the "No" button move away
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+
+      noBtn.addEventListener("mouseover", function () {
+        // Move button to random position
+        const x =
+          Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+        const y =
+          Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.style.zIndex = "100";
+
+        // Shake animation
+        noBtn.style.animation = "none";
+        setTimeout(() => {
+          noBtn.style.animation = "shake 0.5s";
+        }, 10);
+      });
+
+      // Add shake animation
+      const shakeStyle = document.createElement("style");
+      shakeStyle.textContent = `
             @keyframes shake {
                 0%, 100% { transform: translateX(0); }
                 10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
                 20%, 40%, 60%, 80% { transform: translateX(10px); }
             }
         `;
-        document.head.appendChild(shakeStyle);
-        
-        // Yes button - redirect to flower garden page
-        yesBtn.addEventListener('click', function() {
-            // Create celebration effect
-            const heartsBurst = document.createElement('div');
-            heartsBurst.style.position = 'fixed';
-            heartsBurst.style.top = '0';
-            heartsBurst.style.left = '0';
-            heartsBurst.style.width = '100%';
-            heartsBurst.style.height = '100%';
-            heartsBurst.style.pointerEvents = 'none';
-            heartsBurst.style.zIndex = '1000';
-            
-            for (let i = 0; i < 50; i++) {
-                const heart = document.createElement('div');
-                heart.innerHTML = '♥';
-                heart.style.position = 'absolute';
-                heart.style.color = '#ff4da6';
-                heart.style.fontSize = '2rem';
-                heart.style.left = '50%';
-                heart.style.top = '50%';
-                heart.style.opacity = '0';
-                
-                const angle = Math.random() * Math.PI * 2;
-                const distance = 100 + Math.random() * 300;
-                
-                heart.style.animation = `burst 1s ease-out forwards`;
-                
-                const burstKeyframes = `
+      document.head.appendChild(shakeStyle);
+
+      // Yes button - redirect to flower garden page
+      yesBtn.addEventListener("click", function () {
+        // Create celebration effect
+        const heartsBurst = document.createElement("div");
+        heartsBurst.style.position = "fixed";
+        heartsBurst.style.top = "0";
+        heartsBurst.style.left = "0";
+        heartsBurst.style.width = "100%";
+        heartsBurst.style.height = "100%";
+        heartsBurst.style.pointerEvents = "none";
+        heartsBurst.style.zIndex = "1000";
+
+        for (let i = 0; i < 50; i++) {
+          const heart = document.createElement("div");
+          heart.innerHTML = "♥";
+          heart.style.position = "absolute";
+          heart.style.color = "#ff4da6";
+          heart.style.fontSize = "2rem";
+          heart.style.left = "50%";
+          heart.style.top = "50%";
+          heart.style.opacity = "0";
+
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 100 + Math.random() * 300;
+
+          heart.style.animation = `burst 1s ease-out forwards`;
+
+          const burstKeyframes = `
                     @keyframes burst {
                         0% {
                             transform: translate(-50%, -50%) scale(0) rotate(0deg);
@@ -526,58 +578,63 @@
                         }
                     }
                 `;
-                
-                const style = document.createElement('style');
-                style.textContent = burstKeyframes;
-                document.head.appendChild(style);
-                
-                heartsBurst.appendChild(heart);
-            }
-            
-            document.body.appendChild(heartsBurst);
-            
-            // Play celebration sound
-            const celebrationSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3');
-            celebrationSound.volume = 0.5;
-            celebrationSound.play();
-            
-            // Redirect after a delay
-            setTimeout(() => {
-                window.location.href = 'yes.html';
-            }, 1500);
-        });
-        
-        // Music control
-        const musicControl = document.getElementById('musicControl');
-        const bgMusic = document.getElementById('bgMusic');
-        const musicIcon = document.getElementById('musicIcon');
-        
-        let musicPlaying = false;
-        
-        // Try to autoplay on user interaction
-        document.addEventListener('click', function initMusic() {
-            if (!musicPlaying) {
-                bgMusic.volume = 0.3;
-                bgMusic.play().then(() => {
-                    musicPlaying = true;
-                    musicIcon.className = 'fas fa-pause';
-                }).catch(e => {
-                    console.log("Autoplay prevented:", e);
-                });
-            }
-            document.removeEventListener('click', initMusic);
-        });
-        
-        musicControl.addEventListener('click', function() {
-            if (musicPlaying) {
-                bgMusic.pause();
-                musicIcon.className = 'fas fa-play';
-            } else {
-                bgMusic.play();
-                musicIcon.className = 'fas fa-pause';
-            }
-            musicPlaying = !musicPlaying;
-        });
+
+          const style = document.createElement("style");
+          style.textContent = burstKeyframes;
+          document.head.appendChild(style);
+
+          heartsBurst.appendChild(heart);
+        }
+
+        document.body.appendChild(heartsBurst);
+
+        // Play celebration sound
+        const celebrationSound = new Audio(
+          "https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3",
+        );
+        celebrationSound.volume = 0.5;
+        celebrationSound.play();
+
+        // Redirect after a delay
+        setTimeout(() => {
+          window.location.href = "yes.html";
+        }, 1500);
+      });
+
+      // Music control
+      const musicControl = document.getElementById("musicControl");
+      const bgMusic = document.getElementById("bgMusic");
+      const musicIcon = document.getElementById("musicIcon");
+
+      let musicPlaying = false;
+
+      // Try to autoplay on user interaction
+      document.addEventListener("click", function initMusic() {
+        if (!musicPlaying) {
+          bgMusic.volume = 0.3;
+          bgMusic
+            .play()
+            .then(() => {
+              musicPlaying = true;
+              musicIcon.className = "fas fa-pause";
+            })
+            .catch((e) => {
+              console.log("Autoplay prevented:", e);
+            });
+        }
+        document.removeEventListener("click", initMusic);
+      });
+
+      musicControl.addEventListener("click", function () {
+        if (musicPlaying) {
+          bgMusic.pause();
+          musicIcon.className = "fas fa-play";
+        } else {
+          bgMusic.play();
+          musicIcon.className = "fas fa-pause";
+        }
+        musicPlaying = !musicPlaying;
+      });
     </script>
-</body>
+  </body>
 </html>
